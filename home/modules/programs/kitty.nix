@@ -28,6 +28,8 @@
       remember_window_size = "no";
       resize_in_steps = "yes";
       scrollback_lines = 10000;
+      # remote hosts usually lack the xterm-kitty terminfo, which breaks ssh sessions
+      term = "xterm-256color";
       tab_bar_edge = "bottom";
       tab_bar_min_tabs = 2;
       tab_bar_style = "powerline";

@@ -34,6 +34,13 @@
       keep-derivations = true;
       keep-outputs = true;
       trusted-users = ["root" "@wheel"];
+      # silence deprecation warnings from the old nixos-22.05 nixpkgs used for php74
+      "extra-deprecated-features" = [
+        "or-as-identifier"
+        "rec-set-dynamic-attrs"
+        "broken-string-indentation"
+        "broken-string-escape"
+      ];
     };
   };
 }

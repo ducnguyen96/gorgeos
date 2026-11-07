@@ -9,7 +9,7 @@
     ../modules/programs/kitty.nix
     ../modules/programs/lazysql.nix
     ../modules/programs/neovim
-    # ../modules/programs/firefox.nix
+    ../modules/programs/firefox.nix
 
     ../modules/shell/programs
     ../modules/shell/services/ssh.nix
@@ -56,6 +56,13 @@
 
     nixConfigModule = {
       nix.package = osConfig.nix.package;
+      # silence deprecation warnings from the old nixos-22.05 nixpkgs used for php74
+      nix.settings.extra-deprecated-features = [
+        "or-as-identifier"
+        "rec-set-dynamic-attrs"
+        "broken-string-indentation"
+        "broken-string-escape"
+      ];
     };
   in
     homeManagerInput.lib.homeManagerConfiguration {
