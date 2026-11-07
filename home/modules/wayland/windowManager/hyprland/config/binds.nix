@@ -32,6 +32,13 @@
 
   runOnce = program: "pgrep ${program} || ${program}";
 
+  focusLastWindow = ''
+    function()
+      hl.dispatch(hl.dsp.focus({ last = true }))
+      hl.dispatch(hl.dsp.window.bring_to_top())
+    end
+  '';
+
   terminal = config.home.sessionVariables.TERMINAL;
 
   monitor_one = osConfig.environment.variables."MONITOR_ONE";
@@ -58,8 +65,8 @@ in {
           (mkBind "SUPER + ALT + Tab" "hl.dsp.window.bring_to_top()" {})
           (mkBind "ALT + SHIFT + Tab" "hl.dsp.window.cycle_next({ next = false })" {})
           (mkBind "ALT + SHIFT + Tab" "hl.dsp.window.bring_to_top()" {})
-          (mkBind "SUPER + Tab" ''hl.dsp.exec_cmd("hyprctl --batch 'dispatch focuscurrentorlast f; dispatch bringactivetotop'")'' {})
-          (mkBind "ALT + Tab" ''hl.dsp.exec_cmd("hyprctl --batch 'dispatch focuscurrentorlast f; dispatch bringactivetotop'")'' {})
+          (mkBind "SUPER + Tab" focusLastWindow {})
+          (mkBind "ALT + Tab" focusLastWindow {})
 
           # move focus
           (mkBind "SUPER + left" ''hl.dsp.focus({ direction = "left" })'' {})

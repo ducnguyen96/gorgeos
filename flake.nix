@@ -104,6 +104,11 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
+    codex-cli-nix = {
+      url = "github:sadjow/codex-cli-nix";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
     lazysql = {
       url = "github:ducnguyen96/lazysql";
       inputs.nixpkgs.follows = "nixpkgs";

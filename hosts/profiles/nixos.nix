@@ -24,6 +24,7 @@
     ../modules/services/networking.nix
     ../modules/services/openssh.nix
     ../modules/services/pipewire.nix
+    ../modules/services/tailscale.nix
     # ../modules/services/gnome-keyring.nix
 
     # virtualization

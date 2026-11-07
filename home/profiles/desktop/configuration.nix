@@ -1,4 +1,8 @@
-{pkgs, ...}: {
+{
+  inputs,
+  pkgs,
+  ...
+}: {
   home = {
     username = "duc";
     homeDirectory = "/home/duc";
@@ -10,28 +14,42 @@
       # shotcut # video editor
       remmina # Remote desktop client written in GTK
       # telegram-desktop
-      google-chrome # browser
+      # google-chrome # browser
       hyprshade
+      # Blender luôn chạy trên GPU NVIDIA (PRIME offload)
+      (symlinkJoin {
+        name = "blender-nvidia";
+        paths = [blender];
+        nativeBuildInputs = [makeWrapper];
+        postBuild = ''
+          wrapProgram $out/bin/blender \
+            --set __NV_PRIME_RENDER_OFFLOAD 1 \
+            --set __NV_PRIME_RENDER_OFFLOAD_PROVIDER NVIDIA-G0 \
+            --set __GLX_VENDOR_LIBRARY_NAME nvidia \
+            --set __VK_LAYER_NV_optimus NVIDIA_only \
+            --set __EGL_VENDOR_LIBRARY_FILENAMES /run/opengl-driver/share/glvnd/egl_vendor.d/10_nvidia.json
+        '';
+      })
       # gimp # image editor
       # audacity
       # chromium
       # dbeaver-bin # Sql client
       # android-tools
       # scrcpy
-      cloudflare-warp
-      slack
+      # cloudflare-warp
+      # slack
       # heroku
       # postman
-      code-cursor
+      # code-cursor
       # authenticator
-      # godot
-      bruno
-      codex
-      localsend
-      railway
-      gh
-      cursor-cli
-      sqlite
+      godot # game engine
+      # bruno
+      inputs.codex-cli-nix.packages.${pkgs.stdenv.hostPlatform.system}.default
+      # localsend
+      # railway
+      # gh
+      # cursor-cli
+      # sqlite
       # antigravity
       claude-code
     ];
