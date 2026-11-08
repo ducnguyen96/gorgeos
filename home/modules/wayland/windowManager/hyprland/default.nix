@@ -23,13 +23,7 @@
   wayland.windowManager.hyprland = {
     enable = true;
 
-    systemd = {
-      variables = ["--all"];
-      extraCommands = [
-        "systemctl --user stop graphical-session.target"
-        "sleep 1"
-        "systemctl --user start hyprland-session.target"
-      ];
-    };
+    # UWSM owns compositor startup and graphical-session.target.
+    systemd.enable = false;
   };
 }

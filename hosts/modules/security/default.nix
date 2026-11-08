@@ -2,8 +2,7 @@
   services.fprintd.enable = true;
 
   security = {
-    # Don't ask for password for wheel group
-    sudo.wheelNeedsPassword = false;
+    sudo.wheelNeedsPassword = true;
 
     # Enable Trusted Platform Module 2 support
     tpm2.enable = true;

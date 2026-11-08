@@ -8,7 +8,7 @@
     match.class = "^(${class})$";
     float = true;
     center = true;
-    size = size;
+    inherit size;
   };
 
   # Lists of applications

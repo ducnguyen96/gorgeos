@@ -5,6 +5,7 @@
 }: let
   sharedModules = [
     ../modules/dev
+    ./development.nix
 
     ../modules/programs/kitty.nix
     ../modules/programs/lazysql.nix
@@ -45,61 +46,28 @@
     ../modules/shell/services/ssh.nix
   ];
 
-  mkHome = {
-    hostname,
-    modules,
-    systemConfigurations,
-    homeManagerInput ? inputs.home-manager,
-    osConfig ? systemConfigurations.${hostname}.config,
-  }: let
-    inherit (systemConfigurations.${hostname}) pkgs;
-
-    nixConfigModule = {
-      nix.package = osConfig.nix.package;
-      # silence deprecation warnings from the old nixos-22.05 nixpkgs used for php74
-      nix.settings.extra-deprecated-features = [
-        "or-as-identifier"
-        "rec-set-dynamic-attrs"
-        "broken-string-indentation"
-        "broken-string-escape"
-      ];
+  mkHome = systemConfig: modules:
+    inputs.home-manager.lib.homeManagerConfiguration {
+      inherit (systemConfig) pkgs;
+      extraSpecialArgs =
+        {inherit inputs;}
+        // inputs.nixpkgs.lib.optionalAttrs systemConfig.pkgs.stdenv.hostPlatform.isLinux {
+          osConfig = systemConfig.config;
+        };
+      modules = [{nix.package = systemConfig.config.nix.package;}] ++ modules;
     };
-  in
-    homeManagerInput.lib.homeManagerConfiguration {
-      extraSpecialArgs = {inherit osConfig inputs self;};
-      modules = [nixConfigModule] ++ modules;
-      inherit pkgs;
-    };
-
-  mkDesktop = hostname:
-    mkHome {
-      inherit hostname;
-      modules = desktopModules;
-      systemConfigurations = self.nixosConfigurations;
-    };
-
-  mkMac = hostname:
-    mkHome {
-      inherit hostname;
-      modules = macModules;
-      systemConfigurations = self.darwinConfigurations;
-    };
-
-  mkDroid = hostname:
-    mkHome {
-      inherit hostname;
+  inventory = import ../../hosts/inventory.nix;
+in
+  inputs.nixpkgs.lib.mapAttrs' (name: _: {
+    name = "desktop@${name}";
+    value = mkHome self.nixosConfigurations.${name} desktopModules;
+  })
+  inventory
+  // {
+    mac = mkHome self.darwinConfigurations.silicon macModules;
+    droid = inputs.home-manager.lib.homeManagerConfiguration {
+      inherit (self.nixOnDroidConfigurations.default) pkgs;
+      extraSpecialArgs = {inherit inputs;};
       modules = droidModules;
-      systemConfigurations = self.nixOnDroidConfigurations;
-      osConfig = {};
     };
-in {
-  mac = mkMac "silicon";
-
-  "desktop@e14g2" = mkDesktop "e14g2";
-  "desktop@5560" = mkDesktop "5560";
-  "desktop@rtx2070" = mkDesktop "rtx2070";
-  "desktop@mac" = mkDesktop "mac";
-  "desktop@utm" = mkDesktop "utm";
-
-  droid = mkDroid "default";
-}
+  }

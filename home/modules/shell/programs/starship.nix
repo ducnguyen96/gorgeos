@@ -59,7 +59,6 @@
       nodejs.symbol = "nodejs ";
       package.symbol = "pkg ";
       perl.symbol = "pl ";
-      php.symbol = "php ";
       pulumi.symbol = "pulumi ";
       purescript.symbol = "purs ";
       python.symbol = "py ";

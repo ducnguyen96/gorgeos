@@ -4,36 +4,19 @@
   osConfig,
   ...
 }: let
-  monitor_one = osConfig.environment.variables."MONITOR_ONE";
-  monitor_two = osConfig.environment.variables."MONITOR_TWO";
-
-  # MONITOR_ONE/TWO are classic "output, mode, position, scale" strings.
-  parseMonitor = str: let
-    parts = map lib.strings.trim (lib.splitString "," str);
-  in {
-    output = builtins.elemAt parts 0;
-    mode = builtins.elemAt parts 1;
-    position = builtins.elemAt parts 2;
-    scale = builtins.elemAt parts 3;
-  };
-
-  monitor_one_cfg = parseMonitor monitor_one;
-  monitor_two_cfg = parseMonitor monitor_two;
-
-  mkWorkspaceRule = id: monitor: {
-    workspace = id;
-    inherit monitor;
-  };
-
+  displays = osConfig.gorgeos.displays;
   workspace_rule =
-    map (id: mkWorkspaceRule id monitor_one_cfg.output) ["1" "3" "5" "7" "9"]
-    ++ map (id: mkWorkspaceRule id monitor_two_cfg.output) ["2" "4" "6" "8" "0"];
+    builtins.genList (index: {
+      workspace = toString (index + 1);
+      monitor = (builtins.elemAt displays (lib.mod index (builtins.length displays))).output;
+    })
+    10;
 in {
   wayland.windowManager.hyprland.configType = "lua";
   wayland.windowManager.hyprland.settings = {
     env = [
       {_args = ["GDK_SCALE" "1"];}
-      {_args = ["XDG_SCREENSHOTS_DIR" "${config.home.homeDirectory}/Pictures/Screenshots"];}
+      {_args = ["XDG_SCREENSHOTS_DIR" config.home.sessionVariables.XDG_SCREENSHOTS_DIR];}
     ];
 
     config = {
@@ -219,6 +202,6 @@ in {
 
     inherit workspace_rule;
 
-    monitor = [monitor_one_cfg monitor_two_cfg];
+    monitor = map (display: builtins.removeAttrs display ["internal"]) displays;
   };
 }

@@ -1,0 +1,41 @@
+# User policy belongs in profiles, not reusable toolkit modules.
+{
+  dev = {
+    clangd = {
+      enable = true;
+      useMasonLSP = false;
+      asHomePkgs = true;
+    };
+    go = {
+      enable = true;
+      useMasonLSP = false;
+      asHomePkgs = true;
+    };
+    markdown = {
+      enable = true;
+      useMasonLSP = false;
+      asHomePkgs = true;
+    };
+    nix = {
+      enable = true;
+      useMasonLSP = false;
+      asHomePkgs = true;
+    };
+    python = {
+      enable = true;
+      useMasonLSP = false;
+      asHomePkgs = true;
+    };
+    rust = {
+      enable = true;
+      useMasonLSP = false;
+      asHomePkgs = true;
+    };
+    typescript = {
+      enable = true;
+      useMasonLSP = false;
+      asHomePkgs = true;
+    };
+    tailwind.enable = true;
+  };
+}

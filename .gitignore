@@ -1,3 +1,7 @@
 .direnv
 .pre-commit-config.yaml
 .aider*
+
+result
+result-*
+__pycache__/

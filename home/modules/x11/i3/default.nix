@@ -12,7 +12,7 @@ in {
     enable = true;
     config = {
       modifier = mod;
-      terminal = terminal;
+      inherit terminal;
 
       fonts = {
         names = ["FiraCode Nerd Font" "monospace"];

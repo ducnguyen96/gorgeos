@@ -19,14 +19,22 @@
     };
   };
 
-  environment = {
-    variables = {
-      MONITOR_ONE = "eDP-1, 1920x1080@60, 0x0, 1";
-      MONITOR_ONE_DISABLED = "eDP-1, disable";
-      MONITOR_TWO = "HDMI-A-1, 1920x1080@60, 0x-1080, 1";
-      MONITOR_TWO_DISABLED = "HDMI-A-1, disable";
-    };
-  };
+  gorgeos.displays = [
+    {
+      output = "eDP-1";
+      mode = "1920x1080@60";
+      position = "0x0";
+      scale = 1;
+      internal = true;
+    }
+    {
+      output = "HDMI-A-1";
+      mode = "1920x1080@60";
+      position = "0x-1080";
+      scale = 1;
+    }
+  ];
+
   # This option defines the first version of NixOS you have installed on this particular machine,
   # and is used to maintain compatibility with application data (e.g. databases) created on older NixOS versions.
   #

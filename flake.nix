@@ -1,6 +1,5 @@
 {
   outputs = inputs @ {
-    flake-parts,
     pre-commit-hooks,
     self,
     ...
@@ -15,6 +14,7 @@
       perSystem = {
         config,
         pkgs,
+        system,
         ...
       }: {
         pre-commit = {
@@ -26,6 +26,9 @@
             alejandra.enable = true;
             commitizen.enable = true;
             nil.enable = true;
+            deadnix.enable = true;
+            statix.enable = true;
+            shellcheck.enable = true;
           };
         };
 
@@ -35,6 +38,9 @@
             deadnix
             git
             nil
+            statix
+            shellcheck
+            python3
           ];
 
           DIRENV_LOG_FORMAT = "";
@@ -43,7 +49,12 @@
           '';
         };
 
-        formatter = pkgs.alejandra;
+        formatter = pkgs.writeShellApplication {
+          name = "format-nix";
+          runtimeInputs = [pkgs.alejandra pkgs.ripgrep];
+          text = builtins.readFile ./scripts/format.sh;
+        };
+        checks = import ./tests/checks.nix {inherit self pkgs system;};
       };
 
       flake = {
@@ -56,9 +67,6 @@
 
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
-
-    # php74 was dropped after 22.05; kept unpinned to `nixpkgs` on purpose.
-    nixpkgs-php74.url = "github:NixOS/nixpkgs/nixos-22.05";
 
     home-manager = {
       url = "github:nix-community/home-manager";

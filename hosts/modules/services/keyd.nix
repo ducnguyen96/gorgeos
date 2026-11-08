@@ -49,11 +49,11 @@ in {
     keyboards = {
       default = {
         ids = ["*"];
-        settings = settings;
+        inherit settings;
       };
       externalKeyboars = {
         ids = ["*"];
-        settings = settings;
+        inherit settings;
       };
     };
   };

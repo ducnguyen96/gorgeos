@@ -41,15 +41,15 @@
 
   terminal = config.home.sessionVariables.TERMINAL;
 
-  monitor_one = osConfig.environment.variables."MONITOR_ONE";
-  monitor_one_disabled = osConfig.environment.variables."MONITOR_ONE_DISABLED";
+  internalDisplays = builtins.filter (display: display.internal) osConfig.gorgeos.displays;
+  monitorSpec = d: lib.concatStringsSep ", " [d.output d.mode d.position (toString d.scale)];
 in {
   wayland.windowManager.hyprland = {
     settings = {
       bind =
         [
           # compositor commands
-          (mkBind "SUPER + SHIFT + E" ''hl.dsp.exec_cmd("pkill Hyprland")'' {})
+          (mkBind "SUPER + SHIFT + E" ''hl.dsp.exec_cmd("uwsm stop")'' {})
           (mkBind "SUPER + Q" "hl.dsp.window.close()" {})
           (mkBind "SUPER + S" ''hl.dsp.layout("togglesplit")'' {})
           (mkBind "SUPER + F" "hl.dsp.window.fullscreen()" {})
@@ -147,7 +147,7 @@ in {
           (mkBind "CTRL + Print" ''hl.dsp.exec_cmd("${runOnce "grimblast"} --wait 2 --notify copysave area")'' {})
           (mkBind "F10" ''hl.dsp.exec_cmd("${runOnce "grimblast"} --notify copysave area")'' {})
           (mkBind "CTRL + F10" ''hl.dsp.exec_cmd("${runOnce "grimblast"} --wait 2 --notify copysave area")'' {})
-          (mkBind "CTRL + Print" ''hl.dsp.exec_cmd("${runOnce "grimblast"} --notify --cursor copysave output")'' {})
+          (mkBind "SUPER + Print" ''hl.dsp.exec_cmd("${runOnce "grimblast"} --notify --cursor copysave output")'' {})
           (mkBind "ALT + Print" ''hl.dsp.exec_cmd("${runOnce "grimblast"} --notify --cursor copysave screen")'' {})
 
           # clipboard
@@ -209,10 +209,11 @@ in {
           (mkBind "SUPER + mouse:273" "hl.dsp.window.resize()" {mouse = true;})
           (mkBind "SUPER + ALT + mouse:272" "hl.dsp.window.resize()" {mouse = true;})
         ]
-        ++ [
-          (mkBind "switch:on:Lid Switch" ''hl.dsp.exec_cmd("hyprctl keyword monitor ${monitor_one_disabled}")'' {locked = true;})
-          (mkBind "switch:off:Lid Switch" ''hl.dsp.exec_cmd("hyprctl keyword monitor ${monitor_one}")'' {locked = true;})
-        ];
+        ++ lib.concatMap (display: [
+          (mkBind "switch:on:Lid Switch" "hl.dsp.exec_cmd(${builtins.toJSON "hyprctl keyword monitor ${lib.escapeShellArg "${display.output}, disable"}"})" {locked = true;})
+          (mkBind "switch:off:Lid Switch" "hl.dsp.exec_cmd(${builtins.toJSON "hyprctl keyword monitor ${lib.escapeShellArg (monitorSpec display)}"})" {locked = true;})
+        ])
+        internalDisplays;
     };
   };
 

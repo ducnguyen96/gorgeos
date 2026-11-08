@@ -1,4 +1,6 @@
 {
+  config,
+  osConfig,
   inputs,
   pkgs,
   ...
@@ -7,7 +9,7 @@
     username = "duc";
     homeDirectory = "/home/duc";
     sessionVariables = {
-      XDG_SCREENSHOTS_DIR = "/home/duc/Screenshots";
+      XDG_SCREENSHOTS_DIR = "${config.home.homeDirectory}/Pictures/Screenshots";
     };
 
     packages = with pkgs; [
@@ -16,20 +18,25 @@
       # telegram-desktop
       # google-chrome # browser
       hyprshade
-      # Blender luôn chạy trên GPU NVIDIA (PRIME offload)
-      (symlinkJoin {
-        name = "blender-nvidia";
-        paths = [blender];
-        nativeBuildInputs = [makeWrapper];
-        postBuild = ''
-          wrapProgram $out/bin/blender \
-            --set __NV_PRIME_RENDER_OFFLOAD 1 \
-            --set __NV_PRIME_RENDER_OFFLOAD_PROVIDER NVIDIA-G0 \
-            --set __GLX_VENDOR_LIBRARY_NAME nvidia \
-            --set __VK_LAYER_NV_optimus NVIDIA_only \
-            --set __EGL_VENDOR_LIBRARY_FILENAMES /run/opengl-driver/share/glvnd/egl_vendor.d/10_nvidia.json
-        '';
-      })
+      # Only PRIME offload hosts need the NVIDIA environment.
+      (
+        if osConfig.hardware.nvidia.prime.offload.enable
+        then
+          symlinkJoin {
+            name = "blender-nvidia";
+            paths = [blender];
+            nativeBuildInputs = [makeWrapper];
+            postBuild = ''
+              wrapProgram $out/bin/blender \
+                --set __NV_PRIME_RENDER_OFFLOAD 1 \
+                --set __NV_PRIME_RENDER_OFFLOAD_PROVIDER NVIDIA-G0 \
+                --set __GLX_VENDOR_LIBRARY_NAME nvidia \
+                --set __VK_LAYER_NV_optimus NVIDIA_only \
+                --set __EGL_VENDOR_LIBRARY_FILENAMES /run/opengl-driver/share/glvnd/egl_vendor.d/10_nvidia.json
+            '';
+          }
+        else blender
+      )
       # gimp # image editor
       # audacity
       # chromium

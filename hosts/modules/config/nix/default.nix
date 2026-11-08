@@ -1,8 +1,6 @@
 {
-  config,
   pkgs,
   inputs,
-  lib,
   ...
 }: {
   imports = [
@@ -13,16 +11,11 @@
   # we need git for flakes
   environment.systemPackages = [pkgs.git];
 
-  nix = let
-    flakeInputs = lib.filterAttrs (_: v: lib.isType "flake" v) inputs;
-  in {
+  nix = {
     package = pkgs.lix;
 
-    # pin the registry to avoid downloading and evaling a new nixpkgs version every time
-    registry = lib.mapAttrs (_: v: {flake = v;}) flakeInputs;
-
-    # set the path for channels compat
-    nixPath = lib.mapAttrsToList (key: _: "${key}=flake:${key}") config.nix.registry;
+    registry.nixpkgs.flake = inputs.nixpkgs;
+    nixPath = ["nixpkgs=flake:nixpkgs"];
 
     settings = {
       cores = 6;
@@ -33,14 +26,7 @@
       flake-registry = "/etc/nix/registry.json";
       keep-derivations = true;
       keep-outputs = true;
-      trusted-users = ["root" "@wheel"];
-      # silence deprecation warnings from the old nixos-22.05 nixpkgs used for php74
-      "extra-deprecated-features" = [
-        "or-as-identifier"
-        "rec-set-dynamic-attrs"
-        "broken-string-indentation"
-        "broken-string-escape"
-      ];
+      trusted-users = ["root"];
     };
   };
 }

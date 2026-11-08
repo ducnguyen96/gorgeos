@@ -27,8 +27,10 @@ in {
     plugins = [
       {
         name = "zoxide";
-        src = builtins.fetchGit {
-          url = "https://github.com/jchook/ranger-zoxide.git";
+        src = pkgs.fetchFromGitHub {
+          owner = "jchook";
+          repo = "ranger-zoxide";
+          sha256 = "07dpg8vhywbpknafbayz26hm5mirgy6bwdw5lpdd5fnpqpcjjpcl";
           rev = "aefff2797b8e3999f659176dc99d76f7186ccc29";
         };
       }
@@ -92,10 +94,6 @@ in {
       {
         condition = "ext sh";
         command = "sh -- \"$1\"";
-      }
-      {
-        condition = "ext php";
-        command = "php -- \"$1\"";
       }
       {
         condition = "ext dart";

@@ -1,11 +1,8 @@
 {
   inputs,
-  lib,
   config,
   ...
-}: let
-  nvidiaPackage = config.hardware.nvidia.package;
-in {
+}: {
   imports = [
     inputs.disko.nixosModules.disko
     ./disko.nix

@@ -9,7 +9,7 @@
     symbol,
     format,
   }: {
-    format = format;
+    inherit format;
     interval = 60;
     exec = ''
       curl -s https://api.binance.com/api/v3/ticker/price?symbol=${symbol} | jq .price | xargs | awk '{printf "%.2f\n", $1}'
@@ -20,7 +20,7 @@ in {
   programs.waybar = {
     enable = true;
     systemd.enable = true;
-    systemd.targets = ["hyprland-session.target"];
+    systemd.targets = ["graphical-session.target"];
 
     settings = [
       {

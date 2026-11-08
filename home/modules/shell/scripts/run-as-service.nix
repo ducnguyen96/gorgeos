@@ -1,38 +1,22 @@
 {
-  pkgs,
   config,
-  lib,
+  pkgs,
   ...
 }: let
-  inherit (builtins) concatStringsSep mapAttrs toString;
-
-  path = lib.optionalString (config.home.sessionPath != []) ''
-    export PATH=${concatStringsSep ":" config.home.sessionPath}:$PATH
-  '';
-
-  stringVariables = mapAttrs (_n: v: toString v) config.home.sessionVariables;
-
-  variables = lib.concatStrings (lib.mapAttrsToList (k: v: ''
-      export ${k}="${toString v}"
-    '')
-    stringVariables);
-
-  apply-hm-env = pkgs.writeShellScript "apply-hm-env" ''
-    ${path}
-    ${variables}
-    ${config.home.sessionVariablesExtra}
+  applyHomeEnvironment = pkgs.writeShellScript "apply-home-environment" ''
+    # Home Manager generates this file with the correct variable expansion rules.
+    . "${config.home.profileDirectory}/etc/profile.d/hm-session-vars.sh"
     exec "$@"
   '';
-
-  # runs processes as systemd transient services
-  run-as-service = pkgs.writeShellScriptBin "run-as-service" ''
-    exec ${pkgs.systemd}/bin/systemd-run \
-      --slice=app-manual.slice \
-      --property=ExitType=cgroup \
-      --user \
-      --wait \
-      bash -lc "exec ${apply-hm-env} $@"
-  '';
+  run-as-service = pkgs.writeShellApplication {
+    name = "run-as-service";
+    runtimeInputs = [pkgs.systemd];
+    text =
+      ''
+        home_environment=${applyHomeEnvironment}
+      ''
+      + builtins.readFile ./run-as-service.sh;
+  };
 in {
   home.packages = [run-as-service];
 }
