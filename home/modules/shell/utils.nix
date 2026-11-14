@@ -7,7 +7,8 @@
     jq
     zip
     unzip
-    unrar
+    # Keep the unrar command using a free implementation available in the binary cache.
+    unrar-wrapper
     fastfetch
     bemoji
     libnotify
