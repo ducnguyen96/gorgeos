@@ -58,10 +58,8 @@
 
     initContent = lib.mkOrder 550 ''
       eval "$(${pkgs.starship}/bin/starship init zsh)"
-      export PATH="$HOME/.local/share/fnm:$PATH"
       export GOPATH=$HOME/go
       export PATH=$PATH:$GOPATH/bin
-      eval "$(fnm env --use-on-cd --shell zsh)"
       fpath+=("$HOME/.config/zsh/extra-completions")
 
       while read -r option; do
@@ -85,6 +83,10 @@
 
       export PATH="$HOME/.opencode/bin:$PATH"
       export PATH="$HOME/.local/bin:$PATH"
+
+      # fnm must come last so its node shadows homebrew's
+      export PATH="$HOME/.local/share/fnm:$PATH"
+      eval "$(fnm env --use-on-cd --shell zsh)"
 
       [ -f "$HOME/.config/.keys" ] && source "$HOME/.config/.keys"
     '';

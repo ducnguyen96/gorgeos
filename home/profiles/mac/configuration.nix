@@ -1,4 +1,8 @@
-{pkgs, ...}: {
+{
+  pkgs,
+  inputs,
+  ...
+}: {
   imports = [
     ../../modules/services/skhd.nix
   ];
@@ -10,6 +14,8 @@
     packages = with pkgs; [
       claude-code
       google-cloud-sdk
+      scrcpy
+      inputs.codex-cli-nix.packages.${pkgs.system}.default
     ];
   };
 

@@ -18,7 +18,7 @@
       alt - x      : skhd -k "backspace"
       ctrl + alt - x : skhd -k "alt - backspace"
 
-      alt - r : skhd -k "shift - 2"             # @
+      #alt - r : skhd -k "shift - 2"             # @
       alt - q : skhd -k "0x27"                  # '
       alt - w : skhd -k "shift - 0x27"          # "
       alt - e : skhd -k "0x18"                  # =

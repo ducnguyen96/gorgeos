@@ -36,9 +36,9 @@ in {
 
     config = ''
       # ── Navigation ──────────────────────────────────────────────────────────────
-      alt - h : skhd -k "left"
+      # alt - h : skhd -k "left"
       ctrl + alt - h : skhd -k "ctrl - left"
-      alt - l : skhd -k "right"
+      # alt - l : skhd -k "right"
       ctrl + alt - l : skhd -k "ctrl - right"
       alt - j : skhd -k "down"
       alt - k : skhd -k "up"
@@ -50,7 +50,7 @@ in {
       alt - x      : skhd -k "backspace"
       ctrl + alt - x : skhd -k "alt - backspace"
 
-      alt - r : skhd -k "shift - 2"             # @
+      # alt - r : skhd -k "shift - 2"             # @
       alt - q : skhd -k "0x27"                  # '
       alt - w : skhd -k "shift - 0x27"          # "
       alt - e : skhd -k "0x18"                  # =
@@ -63,9 +63,9 @@ in {
       alt - 2 : skhd -k "shift - 0"    # )
       alt - 3 : skhd -k "shift - 0x21"    # {
       alt - 4 : skhd -k "shift - 0x1E"    # }
-      alt - a : skhd -k "alt - a"            # [
-      alt - d : skhd -k "0x1E"            # ]
-      alt - s : skhd -k "0x2C"            # /
+      # alt - a : skhd -k "alt - a"            # [
+      # alt - d : skhd -k "0x1E"            # ]
+      # alt - s : skhd -k "0x2C"            # /
 
       # ── Copy, paste, cut, save, find ──────────────────────────────────────────────────────────────
       ctrl - backspace : skhd -k "alt - backspace"

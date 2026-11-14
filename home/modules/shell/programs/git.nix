@@ -32,6 +32,8 @@
           email = "levinguyen.dl@gmail.com";
         };
 
+        credential."https://git.heroku.com".helper = "!heroku git:credentials";
+
         aliases = {
           a = "add";
           af = "!git add $(git ls-files -m -o --exclude-standard | sk -m)";
