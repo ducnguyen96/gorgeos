@@ -1,12 +1,20 @@
-{inputs, ...}: {
+{
+  inputs,
+  pkgs,
+  ...
+}: {
   imports = [
     inputs.catppuccin.homeModules.catppuccin
   ];
 
   config.catppuccin = {
     enable = true;
-    cache.enable = true;
+    # The NixOS daemon owns caches and signing keys; user-level keys are restricted.
+    cache.enable = false;
     autoEnable = false; # Enrolls all supported apps/ports automatically
+
+    # Use Hydra's cursor outputs instead of rebuilding every variant in the port.
+    sources.cursors = pkgs.catppuccin-cursors;
 
     nvim.enable = false;
     kitty.enable = false;

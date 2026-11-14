@@ -64,6 +64,39 @@ On Darwin use `darwin-rebuild switch --flake .#silicon`, followed separately by 
 
 Do not change `system.stateVersion` or `home.stateVersion` as part of dependency updates. They describe compatibility with existing state, not the current package release.
 
+### Binary caches and local builds
+
+Desktop cursors use `pkgs.catppuccin-cursors` (the selected flavor/accent output),
+so they can be downloaded from the NixOS cache instead of building all variants
+through the Catppuccin port. The Catppuccin cache and signing key are configured
+in the NixOS daemon settings for the other ports. Apply the system configuration
+once before switching Home Manager; standalone Home Manager cannot authorize a
+new cache for the system daemon.
+
+Inspect the actual work after an update with:
+
+```sh
+nix build '.#homeConfigurations.desktop@5560.activationPackage' --dry-run --no-link
+nix build .#nixosConfigurations.5560.config.system.build.toplevel --dry-run --no-link
+```
+
+Generated configuration files, wrappers, and activation scripts normally build
+locally. The custom LazySQL fork is intentional (writable config drop-ins and
+custom key bindings); updates to it may require compiling Go locally. A cache
+hit depends on the exact derivation, so future updates can still need builds
+until upstream caches publish the corresponding outputs.
+
+Host cache audit (2026-11-14, current lock): the `5560` kernel, NVIDIA open
+kernel module, Intel media/compute drivers, VPL runtime, and NVIDIA VAAPI driver
+were verified on `cache.nixos.org`. The proprietary NVIDIA userspace output was
+absent from both configured general caches; its Nixpkgs builder repackages the
+vendor binaries rather than compiling the graphics driver from source. Keep it
+matched to the kernel module instead of changing driver branches for a cache hit.
+Dry runs for `5560`, `e14g2`, and `rtx2070` required no application or kernel
+compilation; other pending derivations assembled host-specific configuration,
+driver links, module trees, and initrds. These host-specific outputs normally
+build locally and are not supplied by the general upstream caches.
+
 ## Access policy and fresh installs
 
 The NixOS firewall is enabled; SSH allows keys for `duc`, not root, and sudo requires authentication. Services own their additional firewall openings. Only root is a trusted Nix user. The selected development profile grants `duc` Docker membership, which is root-equivalent access.
