@@ -62,6 +62,8 @@ home-manager switch --flake '.#desktop@5560'
 
 On Darwin use `darwin-rebuild switch --flake .#silicon`, followed separately by `home-manager switch --flake .#mac`. On Android use `nix-on-droid switch --flake .#default --impure` and separately `home-manager switch --flake .#droid`.
 
+The `mac` Home Manager profile installs and starts both `skhd` and `yabai` as user LaunchAgents. Grant both binaries Accessibility access in System Settings. This profile runs yabai with SIP enabled, so commands that require its scripting addition are unavailable.
+
 Do not change `system.stateVersion` or `home.stateVersion` as part of dependency updates. They describe compatibility with existing state, not the current package release.
 
 ### Binary caches and local builds

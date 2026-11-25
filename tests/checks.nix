@@ -32,6 +32,14 @@
     !(c.dev ? php)
     && !(builtins.elem "php" names)
     && !(builtins.elem "intelephense" names)
+    && (name != "mac"
+      || (
+        builtins.elem "yabai" names
+        && c.launchd.agents.yabai.enable
+        && lib.hasPrefix "${home.pkgs.yabai}/bin:" c.launchd.agents.skhd.config.EnvironmentVariables.PATH
+        && !self.darwinConfigurations.silicon.config.services.yabai.enable
+        && !self.darwinConfigurations.silicon.config.services.skhd.enable
+      ))
     && (!desktopHome
       || (
         !c.wayland.windowManager.hyprland.systemd.enable

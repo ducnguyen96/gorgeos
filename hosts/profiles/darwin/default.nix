@@ -15,8 +15,6 @@ in {
 
       ./environment.nix
 
-      ../../modules/services/skhd.nix
-      ../../modules/services/yabai.nix
       {
         services.openssh = {
           enable = true;

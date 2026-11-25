@@ -25,8 +25,10 @@
     fi
   '';
 in {
-  # launchd starts skhd with a minimal PATH, so `skhd -k` and other nix-installed tools aren't found
-  launchd.agents.skhd.config.EnvironmentVariables.PATH = "${config.home.profileDirectory}/bin:/usr/bin:/bin:/usr/sbin:/sbin";
+  imports = [./yabai.nix];
+
+  # Use the same yabai package as the Home Manager LaunchAgent.
+  launchd.agents.skhd.config.EnvironmentVariables.PATH = "${pkgs.yabai}/bin:${config.home.profileDirectory}/bin:/usr/bin:/bin:/usr/sbin:/sbin";
 
   # skhd watches the resolved store path of skhdrc, so it never notices a switch on its own
   xdg.configFile."skhd/skhdrc".onChange = "${config.services.skhd.package}/bin/skhd --reload || true";
