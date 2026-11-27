@@ -89,6 +89,25 @@
       eval "$(fnm env --use-on-cd --shell zsh)"
 
       [ -f "$HOME/.config/.keys" ] && source "$HOME/.config/.keys"
+
+      alias claude-work="CLAUDE_CONFIG_DIR=$HOME/.claude-work claude"
+
+      # Claude Code through a third-party gateway. Set these in ~/.config/.keys:
+      #   CLAUDE_API_BASE_URL  gateway URL (must serve the Anthropic Messages API)
+      #   CLAUDE_API_KEY       the gateway's API key (sent as a Bearer token)
+      #   CLAUDE_API_MODEL     optional: main model id
+      #   CLAUDE_API_SMALL_MODEL optional: fast model for background tasks
+      claude-api() {
+        (
+          export CLAUDE_CONFIG_DIR="$HOME/.claude-api"
+          export ANTHROPIC_BASE_URL="''${CLAUDE_API_BASE_URL:?set CLAUDE_API_BASE_URL in ~/.config/.keys}"
+          export ANTHROPIC_AUTH_TOKEN="''${CLAUDE_API_KEY:?set CLAUDE_API_KEY in ~/.config/.keys}"
+          unset ANTHROPIC_API_KEY
+          [ -n "$CLAUDE_API_MODEL" ] && export ANTHROPIC_MODEL="$CLAUDE_API_MODEL"
+          [ -n "$CLAUDE_API_SMALL_MODEL" ] && export ANTHROPIC_DEFAULT_HAIKU_MODEL="$CLAUDE_API_SMALL_MODEL"
+          exec claude "$@"
+        )
+      }
     '';
 
     antidote = {

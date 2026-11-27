@@ -25,7 +25,7 @@
     fi
   '';
 in {
-  imports = [./yabai.nix];
+  imports = [];
 
   # Use the same yabai package as the Home Manager LaunchAgent.
   launchd.agents.skhd.config.EnvironmentVariables.PATH = "${pkgs.yabai}/bin:${config.home.profileDirectory}/bin:/usr/bin:/bin:/usr/sbin:/sbin";

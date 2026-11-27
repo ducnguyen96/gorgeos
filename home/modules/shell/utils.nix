@@ -18,5 +18,6 @@
     # gpg-tui
     # ncurses
     # pinentry-curses
+    github-cli
   ];
 }
