@@ -2,17 +2,17 @@
 {
   dev = {
     clangd = {
-      enable = true;
+      enable = false;
       useMasonLSP = false;
       asHomePkgs = true;
     };
     go = {
-      enable = true;
+      enable = false;
       useMasonLSP = false;
       asHomePkgs = true;
     };
     markdown = {
-      enable = true;
+      enable = false;
       useMasonLSP = false;
       asHomePkgs = true;
     };
@@ -22,12 +22,12 @@
       asHomePkgs = true;
     };
     python = {
-      enable = true;
+      enable = false;
       useMasonLSP = false;
       asHomePkgs = true;
     };
     rust = {
-      enable = true;
+      enable = false;
       useMasonLSP = false;
       asHomePkgs = true;
     };
@@ -36,6 +36,6 @@
       useMasonLSP = false;
       asHomePkgs = true;
     };
-    tailwind.enable = true;
+    tailwind.enable = false;
   };
 }

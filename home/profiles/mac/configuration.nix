@@ -13,10 +13,7 @@
 
     packages = with pkgs; [
       claude-code
-      google-cloud-sdk
-      scrcpy
       inputs.codex-cli-nix.packages.${pkgs.system}.default
-      turso-cli
     ];
   };
 
