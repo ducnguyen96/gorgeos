@@ -62,6 +62,17 @@ home-manager switch --flake '.#desktop@5560'
 
 On Darwin use `darwin-rebuild switch --flake .#silicon`, followed separately by `home-manager switch --flake .#mac`. On Android use `nix-on-droid switch --flake .#default --impure` and separately `home-manager switch --flake .#droid`.
 
+### iSH (iPhone/iPad)
+
+Nix does not run on iSH (emulated 32-bit x86 Alpine), so `scripts/ish/install-zsh.sh` reproduces the zsh and Starship setup with `apk` and antidote instead. Run it inside iSH as root (the iSH default):
+
+```sh
+apk add curl
+curl -fsSL https://raw.githubusercontent.com/ducnguyen96/gorgeos/main/scripts/ish/install-zsh.sh | sh
+```
+
+Use `--lite` to skip the slowest plugins and `--no-chsh` to keep the current login shell. Tools missing from the device's Alpine release are skipped and listed at the end. Local additions belong in `~/.config/zsh/local.zsh`, which re-running the installer leaves alone.
+
 The `mac` Home Manager profile installs and starts both `skhd` and `yabai` as user LaunchAgents. Grant both binaries Accessibility access in System Settings. This profile runs yabai with SIP enabled, so commands that require its scripting addition are unavailable.
 
 Do not change `system.stateVersion` or `home.stateVersion` as part of dependency updates. They describe compatibility with existing state, not the current package release.
