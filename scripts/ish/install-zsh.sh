@@ -270,7 +270,10 @@ true
 EOF
 
 # Same settings as starship.nix, plus a longer command timeout because git
-# and version probes are slow under emulation.
+# and version probes are slow under emulation. The file is written for the
+# current Starship and then pruned to what the installed version knows
+# (old Alpine releases ship old Starship); vicmd_symbol is the pre-1.x name
+# of vimcmd_symbol, so one of the two is always pruned.
 write_file "$CONFIG_HOME/starship.toml" <<'EOF'
 # managed by gorgeos scripts/ish/install-zsh.sh
 scan_timeout = 10
@@ -285,6 +288,7 @@ disabled = true
 success_symbol = "[λ](green)"
 error_symbol = "[λ](red)"
 vimcmd_symbol = "[λ](green)"
+vicmd_symbol = "[λ](green)"
 
 [directory]
 home_symbol = "home"
@@ -344,6 +348,45 @@ symbol = "terraform "
 [zig]
 symbol = "zig "
 EOF
+
+# Remove the keys and module tables that the installed Starship reports as
+# unknown, so it does not print warnings on every prompt.
+prune_starship_config() {
+  cfg=$1
+  command -v starship >/dev/null 2>&1 || return 0
+  # Newer Starship prints each warning once per session (tracked in its
+  # cache), so probe with a fresh cache and session.
+  probe_cache=$(mktemp -d)
+  pass=0
+  while [ "$pass" -lt 3 ]; do
+    pass=$((pass + 1))
+    # Old: "(starship::configs::character): Unknown config key 'x'"
+    # New: "Error in 'Character' at 'x': Unknown key"
+    unknown=$(cd / && STARSHIP_CONFIG="$cfg" STARSHIP_CACHE="$probe_cache" \
+      STARSHIP_SESSION_KEY="prune$pass" starship prompt 2>&1 >/dev/null |
+      sed -n \
+        -e "s/.*configs::\([a-z_]*\)[^U]*Unknown config key '\([a-z_]*\)'.*/\1 \2/p" \
+        -e "s/.*Error in '\([A-Za-z]*\)' at '\([a-z_]*\)': Unknown key.*/\1 \2/p" |
+      sed -e 's/Config / /' -e 's/\([a-z]\)\([A-Z]\)/\1_\2/g' |
+      tr '[:upper:]' '[:lower:]' | sort -u) || true
+    [ -n "$unknown" ] || break
+    printf '%s\n' "$unknown" | while read -r module key; do
+      if [ "$module" = starship_root ]; then
+        log "Starship $(starship --version | head -n 1 | cut -d' ' -f2) has no '$key'; removing it from the config"
+      fi
+      awk -v module="$module" -v key="$key" '
+        /^\[/ { table = substr($0, 2, index($0, "]") - 2) }
+        # a top-level key, or a whole [key] module table
+        module == "starship_root" && (table == key || (table == "" && $1 == key)) { next }
+        # a key inside a [module] table
+        module != "starship_root" && table == module && $1 == key { next }
+        { print }
+      ' "$cfg" >"$cfg.tmp" && mv "$cfg.tmp" "$cfg"
+    done
+  done
+  rm -rf "$probe_cache"
+}
+prune_starship_config "$CONFIG_HOME/starship.toml"
 
 # ---------------------------------------------------------------- login shell
 if [ "$CHANGE_SHELL" -eq 1 ]; then
