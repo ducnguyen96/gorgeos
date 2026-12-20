@@ -71,7 +71,7 @@ apk add curl
 curl -fsSL https://raw.githubusercontent.com/ducnguyen96/gorgeos/main/scripts/ish/install-zsh.sh | sh
 ```
 
-Use `--lite` to skip the slowest plugins and `--no-chsh` to keep the current login shell. Tools missing from the device's Alpine release are skipped and listed at the end. Local additions belong in `~/.config/zsh/local.zsh`, which re-running the installer leaves alone.
+Use `--lite` to skip the slowest plugins and `--no-chsh` to keep the current login shell. iSH has no `/proc/self/fd`, so zsh process substitution (`<(...)`) fails there: the setup loads plugins without antidote, uses zsh's built-in vi mode instead of zsh-vi-mode, runs autosuggestions synchronously, and loads fzf's key bindings but not its `**<Tab>` completion. Tools missing from the device's Alpine release are skipped and listed at the end. Local additions belong in `~/.config/zsh/local.zsh`, which re-running the installer leaves alone.
 
 The `mac` Home Manager profile installs and starts both `skhd` and `yabai` as user LaunchAgents. Grant both binaries Accessibility access in System Settings. This profile runs yabai with SIP enabled, so commands that require its scripting addition are unavailable.
 
