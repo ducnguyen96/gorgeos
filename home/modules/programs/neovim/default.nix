@@ -95,6 +95,9 @@ in {
               -- add LazyVim and import its plugins
               { "LazyVim/LazyVim", import = "lazyvim.plugins" },
 
+              -- lang extras add opts to nvim-dap; dap.core provides its config
+              { import = "lazyvim.plugins.extras.dap.core" },
+
               ${languageImports}
 
               -- import/override with your plugins
