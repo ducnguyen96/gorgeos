@@ -7,6 +7,7 @@
     ../modules/dev
     ./development.nix
 
+    ../modules/programs/claude
     ../modules/programs/kitty.nix
     ../modules/programs/neovim
 
@@ -39,6 +40,7 @@
 
     ../modules/dev
 
+    ../modules/programs/claude
     ../modules/programs/neovim
     ../modules/shell/programs
     ../modules/shell/services/ssh.nix
