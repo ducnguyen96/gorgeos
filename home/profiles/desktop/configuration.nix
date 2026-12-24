@@ -1,9 +1,16 @@
 {
   config,
+  inputs,
   osConfig,
   pkgs,
   ...
-}: {
+}: let
+  # Updated independently of the rest of the system.
+  appsPkgs = import inputs.nixpkgs-apps {
+    inherit (pkgs.stdenv.hostPlatform) system;
+    inherit (pkgs) config;
+  };
+in {
   home = {
     username = "duc";
     homeDirectory = "/home/duc";
@@ -23,7 +30,7 @@
         then
           symlinkJoin {
             name = "blender-nvidia";
-            paths = [blender];
+            paths = [appsPkgs.blender];
             nativeBuildInputs = [makeWrapper];
             postBuild = ''
               wrapProgram $out/bin/blender \
@@ -34,7 +41,7 @@
                 --set __EGL_VENDOR_LIBRARY_FILENAMES /run/opengl-driver/share/glvnd/egl_vendor.d/10_nvidia.json
             '';
           }
-        else blender
+        else appsPkgs.blender
       )
       # gimp # image editor
       # audacity
@@ -48,7 +55,7 @@
       # postman
       # code-cursor
       # authenticator
-      godot # game engine
+      appsPkgs.godot_4_8 # game engine
       # bruno
       # localsend
       # railway
