@@ -1,4 +1,4 @@
-{pkgs, ...}: {
+{
   imports = [
     ../../modules/services/skhd.nix
   ];
@@ -6,10 +6,6 @@
   home = {
     username = "duc";
     homeDirectory = "/Users/duc";
-
-    packages = with pkgs; [
-      claude-code
-    ];
   };
 
   manual = {

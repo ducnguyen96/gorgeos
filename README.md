@@ -83,10 +83,8 @@ nix build .#nixosConfigurations.5560.config.system.build.toplevel --dry-run --no
 ```
 
 Generated configuration files, wrappers, and activation scripts normally build
-locally. The custom LazySQL fork is intentional (writable config drop-ins and
-custom key bindings); updates to it may require compiling Go locally. A cache
-hit depends on the exact derivation, so future updates can still need builds
-until upstream caches publish the corresponding outputs.
+locally. A cache hit depends on the exact derivation, so future updates can still
+need builds until upstream caches publish the corresponding outputs.
 
 Host cache audit (2026-11-14, current lock): the `5560` kernel, NVIDIA open
 kernel module, Intel media/compute drivers, VPL runtime, and NVIDIA VAAPI driver

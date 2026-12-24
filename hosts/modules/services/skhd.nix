@@ -129,7 +129,6 @@
       cmd - return         : open -na kitty
       cmd + shift - return : open -na kitty --args nvim -c 'terminal' -c 'startinsert'
       cmd - n              : open -na kitty --args zsh -i -c nvim
-      cmd - f1             : open -na kitty --args lazysql
 
       # ── Screenshots ──────────────────────────────────────────────────────────────
       cmd - f10       : screencapture -i -c

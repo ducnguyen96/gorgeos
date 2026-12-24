@@ -1,7 +1,6 @@
 {
   config,
   osConfig,
-  inputs,
   pkgs,
   ...
 }: {
@@ -14,9 +13,9 @@
 
     packages = with pkgs; [
       # shotcut # video editor
-      remmina # Remote desktop client written in GTK
+      # remmina # Remote desktop client written in GTK
       # telegram-desktop
-      # google-chrome # browser
+      google-chrome # browser
       hyprshade
       # Only PRIME offload hosts need the NVIDIA environment.
       (
@@ -51,14 +50,12 @@
       # authenticator
       godot # game engine
       # bruno
-      inputs.codex-cli-nix.packages.${pkgs.stdenv.hostPlatform.system}.default
       # localsend
       # railway
       # gh
       # cursor-cli
       # sqlite
       # antigravity
-      claude-code
     ];
   };
 

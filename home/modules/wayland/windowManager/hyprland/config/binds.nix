@@ -125,7 +125,6 @@ in {
           (mkBind "SUPER + E" ''hl.dsp.exec_cmd("bemoji")'' {})
           (mkBind "SUPER + R" ''hl.dsp.exec_cmd("${terminal} --class ranger -e ranger")'' {})
           (mkBind "SUPER + N" ''hl.dsp.exec_cmd("${terminal} --class nvim -e zsh -c nvim")'' {})
-          (mkBind "SUPER + F1" ''hl.dsp.exec_cmd("${terminal} --class nvim -e lazysql")'' {})
           (mkBind "SUPER + O" ''hl.dsp.exec_cmd("wofi-ollama")'' {})
           (mkBind "SUPER + SHIFT + W" ''hl.dsp.exec_cmd("winrdp")'' {})
           # (mkBind "SUPER + Z" ''hl.dsp.exec_cmd("show-and-hide --app Zalo")'' {})

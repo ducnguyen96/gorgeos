@@ -34,9 +34,6 @@
   nixpkgs = {
     config.allowUnfree = true;
     hostPlatform = "aarch64-darwin";
-    overlays = [
-      inputs.claude-code-overlay.overlays.default
-    ];
   };
 
   system = {

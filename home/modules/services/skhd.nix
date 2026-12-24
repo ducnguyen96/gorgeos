@@ -163,7 +163,6 @@ in {
       cmd - return         : ${kitty1}
       cmd + shift - return : ${kitty1} nvim -c 'terminal' -c 'startinsert'
       cmd - n              : ${kitty1} zsh -i -c nvim
-      cmd - f1             : ${kitty1} lazysql
 
       # ── Screenshots ──────────────────────────────────────────────────────────────
       cmd - f10       : screencapture -i -c
