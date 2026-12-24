@@ -91,6 +91,8 @@
       [ -f "$HOME/.config/.keys" ] && source "$HOME/.config/.keys"
 
       alias claude-work="CLAUDE_CONFIG_DIR=$HOME/.claude-work claude"
+      alias cj="CLAUDE_CONFIG_DIR=$HOME/.claude-jose claude"
+      alias cn="CLAUDE_CONFIG_DIR=$HOME/.claude-nsc claude"
 
       # Claude Code through a third-party gateway. Set these in ~/.config/.keys:
       #   CLAUDE_API_BASE_URL  gateway URL (must serve the Anthropic Messages API)

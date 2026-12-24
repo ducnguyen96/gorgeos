@@ -12,7 +12,7 @@
       asHomePkgs = true;
     };
     markdown = {
-      enable = false;
+      enable = true;
       useMasonLSP = false;
       asHomePkgs = true;
     };
@@ -22,7 +22,7 @@
       asHomePkgs = true;
     };
     python = {
-      enable = false;
+      enable = true;
       useMasonLSP = false;
       asHomePkgs = true;
     };

@@ -1,8 +1,4 @@
-{
-  pkgs,
-  inputs,
-  ...
-}: {
+{pkgs, ...}: {
   imports = [
     ../../modules/services/skhd.nix
   ];
@@ -13,7 +9,6 @@
 
     packages = with pkgs; [
       claude-code
-      inputs.codex-cli-nix.packages.${pkgs.system}.default
     ];
   };
 
