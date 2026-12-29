@@ -41,6 +41,9 @@
 
   terminal = config.home.sessionVariables.TERMINAL;
 
+  # List all open windows; a single click (or Enter) focuses the chosen one.
+  windowList = "pkill rofi || rofi -show window -modi window -show-icons -hover-select -me-select-entry '' -me-accept-entry MousePrimary";
+
   internalDisplays = builtins.filter (display: display.internal) osConfig.gorgeos.displays;
   monitorSpec = d: lib.concatStringsSep ", " [d.output d.mode d.position (toString d.scale)];
 in {
@@ -67,6 +70,7 @@ in {
           (mkBind "ALT + SHIFT + Tab" "hl.dsp.window.bring_to_top()" {})
           (mkBind "SUPER + Tab" focusLastWindow {})
           (mkBind "ALT + Tab" focusLastWindow {})
+          (mkBind "SUPER + SHIFT + W" "hl.dsp.exec_cmd(${builtins.toJSON windowList})" {})
 
           # move focus
           (mkBind "SUPER + left" ''hl.dsp.focus({ direction = "left" })'' {})
@@ -126,7 +130,6 @@ in {
           (mkBind "SUPER + R" ''hl.dsp.exec_cmd("${terminal} --class ranger -e ranger")'' {})
           (mkBind "SUPER + N" ''hl.dsp.exec_cmd("${terminal} --class nvim -e zsh -c nvim")'' {})
           (mkBind "SUPER + O" ''hl.dsp.exec_cmd("wofi-ollama")'' {})
-          (mkBind "SUPER + SHIFT + W" ''hl.dsp.exec_cmd("winrdp")'' {})
           # (mkBind "SUPER + Z" ''hl.dsp.exec_cmd("show-and-hide --app Zalo")'' {})
           # (mkBind "SUPER + W" ''hl.dsp.exec_cmd("show-and-hide --app Youtube")'' {})
           (mkBind "SUPER + SHIFT + X" ''hl.dsp.exec_cmd("xrdp")'' {})

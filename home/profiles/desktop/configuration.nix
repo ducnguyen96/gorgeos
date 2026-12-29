@@ -1,6 +1,7 @@
 {
   config,
   inputs,
+  lib,
   osConfig,
   pkgs,
   ...
@@ -18,52 +19,58 @@ in {
       XDG_SCREENSHOTS_DIR = "${config.home.homeDirectory}/Pictures/Screenshots";
     };
 
-    packages = with pkgs; [
-      # shotcut # video editor
-      # remmina # Remote desktop client written in GTK
-      # telegram-desktop
-      google-chrome # browser
-      hyprshade
-      # Only PRIME offload hosts need the NVIDIA environment.
-      (
-        if osConfig.hardware.nvidia.prime.offload.enable
-        then
-          symlinkJoin {
-            name = "blender-nvidia";
-            paths = [appsPkgs.blender];
-            nativeBuildInputs = [makeWrapper];
-            postBuild = ''
-              wrapProgram $out/bin/blender \
-                --set __NV_PRIME_RENDER_OFFLOAD 1 \
-                --set __NV_PRIME_RENDER_OFFLOAD_PROVIDER NVIDIA-G0 \
-                --set __GLX_VENDOR_LIBRARY_NAME nvidia \
-                --set __VK_LAYER_NV_optimus NVIDIA_only \
-                --set __EGL_VENDOR_LIBRARY_FILENAMES /run/opengl-driver/share/glvnd/egl_vendor.d/10_nvidia.json
-            '';
-          }
-        else appsPkgs.blender
-      )
-      # gimp # image editor
-      # audacity
-      # chromium
-      # dbeaver-bin # Sql client
-      # android-tools
-      # scrcpy
-      # cloudflare-warp
-      # slack
-      # heroku
-      # postman
-      # code-cursor
-      # authenticator
-      appsPkgs.godot_4_8 # game engine
-      # bruno
-      # localsend
-      # railway
-      # gh
-      # cursor-cli
-      # sqlite
-      # antigravity
-    ];
+    packages = with pkgs;
+      [
+        # shotcut # video editor
+        remmina # Remote desktop client written in GTK
+        # telegram-desktop
+        google-chrome # browser
+        hyprshade
+        # Only PRIME offload hosts need the NVIDIA environment.
+        (
+          if osConfig.hardware.nvidia.prime.offload.enable
+          then
+            symlinkJoin {
+              name = "blender-nvidia";
+              paths = [appsPkgs.blender];
+              nativeBuildInputs = [makeWrapper];
+              postBuild = ''
+                wrapProgram $out/bin/blender \
+                  --set __NV_PRIME_RENDER_OFFLOAD 1 \
+                  --set __NV_PRIME_RENDER_OFFLOAD_PROVIDER NVIDIA-G0 \
+                  --set __GLX_VENDOR_LIBRARY_NAME nvidia \
+                  --set __VK_LAYER_NV_optimus NVIDIA_only \
+                  --set __EGL_VENDOR_LIBRARY_FILENAMES /run/opengl-driver/share/glvnd/egl_vendor.d/10_nvidia.json
+              '';
+            }
+          else appsPkgs.blender
+        )
+        # gimp # image editor
+        # audacity
+        # chromium
+        # dbeaver-bin # Sql client
+        # android-tools
+        # scrcpy
+        # cloudflare-warp
+        # slack
+        # heroku
+        # postman
+        # code-cursor
+        # authenticator
+        appsPkgs.godot_4_8 # game engine
+        # bruno
+        # localsend
+        # railway
+        # gh
+        # cursor-cli
+        # sqlite
+        # antigravity
+      ]
+      # Wine only runs x86 Windows programs; the aarch64 VM skips it.
+      ++ lib.optionals pkgs.stdenv.hostPlatform.isx86_64 [
+        wineWow64Packages.stable
+        winetricks
+      ];
   };
 
   manual = {
