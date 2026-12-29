@@ -1,6 +1,7 @@
 {modulesPath, ...}: {
   imports = [
     (modulesPath + "/installer/scan/not-detected.nix")
+    ../../modules/services/gnome-keyring.nix # Claude Desktop stores its sign-in here
   ];
 
   networking.hostName = "e14g2";

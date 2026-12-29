@@ -57,10 +57,15 @@
       modules = [{nix.package = systemConfig.config.nix.package;}] ++ modules;
     };
   inventory = import ../../hosts/inventory.nix;
+
+  # Modules only some desktops use.
+  hostModules = {
+    e14g2 = [../modules/programs/claude-desktop];
+  };
 in
   inputs.nixpkgs.lib.mapAttrs' (name: _: {
     name = "desktop@${name}";
-    value = mkHome self.nixosConfigurations.${name} desktopModules;
+    value = mkHome self.nixosConfigurations.${name} (desktopModules ++ hostModules.${name} or []);
   })
   inventory
   // {

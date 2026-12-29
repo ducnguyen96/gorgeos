@@ -116,6 +116,8 @@ bash scripts/validate.sh
 
 Update tightly coupled inputs together. `follows` shares a revision; it does not guarantee downstream compatibility. Keep dependency updates separate from structural changes.
 
+Claude Desktop (e14g2 only) lives in `~/.local/share/claude-desktop`, outside the flake. A daily user timer updates it from Anthropic's signed apt repository; run `claude-desktop-update` to update now, or `claude-desktop-update --rollback` to return to the previous version and skip the current one.
+
 `clean` removes only user generations older than 30 days and then runs garbage collection. System cleanup is explicit: `sudo "$(command -v clean-system)"`. Neither command accepts a delete-all flag. Keep a known-good generation until runtime checks pass.
 
 For system recovery, select the previous generation in GRUB or run `sudo nixos-rebuild switch --rollback`. Home Manager is independent: inspect `home-manager generations` and run the chosen generation's `activate` script. After rollback, restore the corresponding configuration revision before rebuilding.
